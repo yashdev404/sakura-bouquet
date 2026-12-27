@@ -31,17 +31,17 @@
 </g>
 <!-- thick, sweeping limbs behind the canopy -->
 <g fill="none" stroke-linecap="round" stroke-linejoin="round">
- <path d="M1300 1040 C1240 850 1270 700 1255 560 C1240 425 1280 300 1350 170" stroke="#241d2b" stroke-width="112" opacity=".5"/>
- <path d="M1300 1040 C1240 850 1270 700 1255 560 C1240 425 1280 300 1350 170" stroke="url(#bark)" stroke-width="88"/>
- <path d="M1260 760 C1110 670 960 560 780 440 C680 370 590 330 500 315" stroke="#342638" stroke-width="66" opacity=".55"/>
- <path d="M1260 760 C1110 670 960 560 780 440 C680 370 590 330 500 315" stroke="url(#branch)" stroke-width="48"/>
- <path d="M1250 650 C1360 550 1450 455 1570 390" stroke="url(#branch)" stroke-width="52"/>
- <path d="M1260 530 C1160 420 1080 330 1010 215 C980 165 950 130 915 95" stroke="url(#branch)" stroke-width="39"/>
- <path d="M1290 470 C1390 380 1470 290 1570 210" stroke="url(#branch)" stroke-width="35"/>
+ <path d="M1300 1040 C1240 850 1270 700 1255 560 C1240 425 1280 300 1350 170" stroke="#241d2b" stroke-width="86" opacity=".5"/>
+ <path d="M1300 1040 C1240 850 1270 700 1255 560 C1240 425 1280 300 1350 170" stroke="url(#bark)" stroke-width="68"/>
+ <path d="M1260 760 C1110 670 960 560 780 440 C680 370 590 330 500 315" stroke="#342638" stroke-width="42" opacity=".55"/>
+ <path d="M1260 760 C1110 670 960 560 780 440 C680 370 590 330 500 315" stroke="url(#branch)" stroke-width="20"/>
+ <path d="M1250 650 C1360 550 1450 455 1570 390" stroke="url(#branch)" stroke-width="33"/>
+ <path d="M1260 530 C1160 420 1080 330 1010 215 C980 165 950 130 915 95" stroke="url(#branch)" stroke-width="25"/>
+ <path d="M1290 470 C1390 380 1470 290 1570 210" stroke="url(#branch)" stroke-width="23"/>
  <path d="M1240 580 C1110 520 1030 450 930 390 C850 340 790 285 730 205" stroke="url(#branch)" stroke-width="31"/>
- <path d="M1270 720 C1390 680 1480 620 1600 560" stroke="url(#branch)" stroke-width="28"/>
- <path d="M1270 390 C1210 300 1190 220 1200 110" stroke="url(#branch)" stroke-width="27"/>
- <path d="M1240 850 C1150 920 1090 960 1010 1000 M1300 875 C1380 930 1450 965 1530 1000" stroke="url(#bark)" stroke-width="38"/>
+ <path d="M1270 720 C1390 680 1480 620 1600 560" stroke="url(#branch)" stroke-width="18"/>
+ <path d="M1270 390 C1210 300 1190 220 1200 110" stroke="url(#branch)" stroke-width="17"/>
+ <path d="M1240 850 C1150 920 1090 960 1010 1000 M1300 875 C1380 930 1450 965 1530 1000" stroke="url(#bark)" stroke-width="19"/>
 </g>
 <!-- canopy underpainting: overlapping soft masses -->
 <g filter="url(#softGlow)" opacity=".75">
