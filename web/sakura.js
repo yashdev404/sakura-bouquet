@@ -19,7 +19,7 @@
   function buildGarden() {
     blossoms.length = 0; stars.length = 0;
     for (let i = 0; i < 125; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, r: rand(.4, 1.5), p: rand(0, TAU) });
-    const cx = w * .55, cy = h * .405, rx = Math.min(w * .31, 205), ry = Math.min(h * .205, 155);
+    const cx = w * .73, cy = h * .32, rx = Math.min(w * .34, 245), ry = Math.min(h * .22, 175);
     for (let row = 0; row < 10; row++) for (let col = 0; col < 13; col++) {
       const nx = (col - 6) / 6, ny = (row - 4.5) / 4.5;
       if (nx * nx + ny * ny * 1.04 < 1.05 && Math.random() > .13) {
@@ -149,7 +149,7 @@
     drawSleepingCat(w*.77, h*.885, Math.min(w,h)*.00172);
 
     if (Math.random() < .22) petals.push({
-      x: w*.73 + rand(-w*.27,w*.22), y: h*.22 + rand(-10,55),
+      x: w*.73 + rand(-w*.29,w*.23), y: h*.19 + rand(-10,55),
       vx: rand(-.5,.5), vy: rand(.55,1.5), r: rand(2,4), a: rand(.55,.95),
       rot: rand(0,TAU), spin: rand(-.035,.035), life: 650
     });
