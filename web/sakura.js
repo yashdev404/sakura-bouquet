@@ -18,13 +18,21 @@
 
   function buildGarden() {
     blossoms.length = 0; stars.length = 0;
-    for (let i = 0; i < 125; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, r: rand(.4, 1.5), p: rand(0, TAU) });
-    const cx = w * .73, cy = h * .32, rx = Math.min(w * .34, 245), ry = Math.min(h * .22, 175);
-    for (let row = 0; row < 10; row++) for (let col = 0; col < 13; col++) {
-      const nx = (col - 6) / 6, ny = (row - 4.5) / 4.5;
-      if (nx * nx + ny * ny * 1.04 < 1.05 && Math.random() > .13) {
-        blossoms.push({ x: cx + nx * rx + rand(-9, 9), y: cy + ny * ry + rand(-8, 8), r: rand(7, 13), rot: rand(0, TAU), phase: rand(0, TAU) });
-      }
+    for (let i = 0; i < 145; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, r: rand(.4, 1.5), p: rand(0, TAU) });
+
+    // Overlapping organic cloud shapes create a full, asymmetrical sakura crown.
+    const clusters = [
+      [.57,.28,.15,.16], [.68,.19,.17,.17], [.80,.20,.18,.16],
+      [.91,.29,.13,.16], [.68,.36,.18,.15], [.83,.38,.18,.15],
+      [.96,.40,.10,.13], [.77,.10,.13,.10]
+    ];
+    const count = Math.round(Math.min(330, Math.max(150, w * .19)));
+    for (let i = 0; i < count; i++) {
+      const c = clusters[Math.floor(Math.random() * clusters.length)];
+      const a = Math.random() * TAU, radius = Math.sqrt(Math.random());
+      const x = (c[0] + Math.cos(a) * c[2] * radius) * w + rand(-5,5);
+      const y = (c[1] + Math.sin(a) * c[3] * radius) * h + rand(-5,5);
+      blossoms.push({ x, y, r: rand(6.5, 11.5), rot: rand(0, TAU), phase: rand(0, TAU), depth: rand(.72,1.12) });
     }
   }
 
@@ -58,38 +66,58 @@
   }
 
   function drawTree() {
-    // The tree now owns the right side of the composition, leaving the moonlit left side open.
-    const trunkX = w * .76, baseY = h * .91, crownY = h * .36;
+    const tx = w * .77, ground = h * .92;
     ctx.save();
     ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.shadowBlur = 18; ctx.shadowColor = "rgba(226,151,190,.24)";
-    ctx.strokeStyle = "#65485f"; ctx.lineWidth = Math.max(19, w * .043);
-    ctx.beginPath(); ctx.moveTo(trunkX + 12, baseY);
-    ctx.bezierCurveTo(trunkX - 42, h * .76, trunkX + 30, h * .59, trunkX - 10, crownY); ctx.stroke();
-    ctx.strokeStyle = "#bd8aa6"; ctx.lineWidth = Math.max(4, w * .008);
-    ctx.beginPath(); ctx.moveTo(trunkX + 4, baseY);
-    ctx.bezierCurveTo(trunkX - 25, h * .75, trunkX + 26, h * .58, trunkX - 2, crownY + 10); ctx.stroke();
-    const branches = [
-      [trunkX-8,h*.68,w*.56,h*.48,w*.43,h*.31],
-      [trunkX-8,h*.59,w*.60,h*.40,w*.54,h*.24],
-      [trunkX-4,h*.55,w*.82,h*.43,w*.96,h*.30],
-      [trunkX-3,h*.48,w*.83,h*.31,w*.91,h*.20],
-      [trunkX-10,h*.43,w*.65,h*.29,w*.57,h*.17],
-      [trunkX+5,h*.73,w*.91,h*.61,w*.99,h*.49],
-      [trunkX-6,h*.39,w*.75,h*.23,w*.78,h*.12]
+
+    // A broad, gently twisting trunk with tapered-looking roots.
+    ctx.shadowBlur = 20; ctx.shadowColor = "rgba(226,151,190,.2)";
+    ctx.strokeStyle = "#60475a"; ctx.lineWidth = Math.max(24, w * .048);
+    ctx.beginPath();
+    ctx.moveTo(tx + 7, ground);
+    ctx.bezierCurveTo(tx - 35, h*.78, tx + 30, h*.64, tx - 5, h*.49);
+    ctx.bezierCurveTo(tx - 28, h*.39, tx + 13, h*.28, tx + 3, h*.19);
+    ctx.stroke();
+
+    // Main limbs curve outward instead of radiating as straight spokes.
+    const limbs = [
+      [tx-4,h*.62, w*.65,h*.48, w*.48,h*.30, 12],
+      [tx-6,h*.52, w*.66,h*.36, w*.57,h*.20, 10],
+      [tx+1,h*.48, w*.85,h*.35, w*.98,h*.25, 11],
+      [tx+1,h*.39, w*.88,h*.25, w*.96,h*.13, 8],
+      [tx-3,h*.34, w*.69,h*.22, w*.61,h*.12, 8],
+      [tx+8,h*.70, w*.91,h*.58, w*.99,h*.46, 8],
+      [tx-7,h*.43, w*.79,h*.25, w*.82,h*.08, 7],
+      [tx-5,h*.58, w*.54,h*.43, w*.43,h*.39, 7]
     ];
-    branches.forEach((b,i) => {
-      ctx.strokeStyle = i % 2 ? "#a77b96" : "#89647f";
-      ctx.lineWidth = Math.max(5, w * (.014 - i*.0007));
+    limbs.forEach((b,i) => {
+      ctx.strokeStyle = i%2 ? "#a47b91" : "#826078";
+      ctx.lineWidth = Math.max(4,b[6]*w/1200);
       ctx.beginPath(); ctx.moveTo(b[0],b[1]);
-      ctx.quadraticCurveTo((b[0]+b[2])/2 + Math.sin(time+i)*7,(b[1]+b[3])/2,b[4],b[5]); ctx.stroke();
+      ctx.bezierCurveTo((b[0]+b[2])*.5,(b[1]+b[3])*.5-18,(b[2]+b[4])*.5,(b[3]+b[5])*.5+12,b[4],b[5]);
+      ctx.stroke();
     });
     ctx.restore();
+
+    // Soft blossom masses sit behind individual flowers, giving the canopy depth.
+    const clouds = [
+      [.57,.28,.14,.13], [.68,.19,.16,.14], [.81,.20,.17,.14],
+      [.92,.29,.12,.14], [.67,.37,.16,.12], [.83,.38,.17,.13], [.97,.41,.09,.11]
+    ];
+    clouds.forEach((c,i) => {
+      const x=c[0]*w, y=c[1]*h, rx=c[2]*w, ry=c[3]*h;
+      const g=ctx.createRadialGradient(x,y,2,x,y,Math.max(rx,ry));
+      g.addColorStop(0, i%2 ? "rgba(255,153,203,.23)" : "rgba(255,184,218,.25)");
+      g.addColorStop(.72,"rgba(223,112,170,.14)");
+      g.addColorStop(1,"rgba(193,83,145,0)");
+      ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,TAU); ctx.fill();
+    });
+
     blossoms.forEach(b => {
-      const sway = Math.sin(time*.7+b.phase)*3;
-      const dx=pointer.x-b.x, dy=pointer.y-b.y, dist=Math.hypot(dx,dy);
-      const push=dist<105&&dist>0?(1-dist/105)*6:0;
-      flower(b.x+sway+(push?-dx/dist*push:0),b.y,b.r*1.08,b.rot+Math.sin(time+b.phase)*.035);
+      const sway=Math.sin(time*.55+b.phase)*3.2;
+      const dx=pointer.x-b.x,dy=pointer.y-b.y,dist=Math.hypot(dx,dy);
+      const push=dist<115&&dist>0?(1-dist/115)*5:0;
+      flower(b.x+sway+(push?-dx/dist*push:0),b.y,b.r*b.depth,b.rot+Math.sin(time+b.phase)*.035);
     });
   }
 
@@ -143,10 +171,10 @@
     drawTree();
     // Ground shadow and a little grass beneath the tree
     ctx.save(); ctx.fillStyle = "rgba(5,4,12,.5)"; ctx.shadowBlur = 24; ctx.shadowColor = "#090711";
-    ctx.beginPath(); ctx.ellipse(w*.76,h*.91,w*.25, h*.02,0,0,TAU); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(w*.77,h*.92,w*.27, h*.022,0,0,TAU); ctx.fill(); ctx.restore();
     ctx.strokeStyle = "rgba(191,137,169,.28)"; ctx.lineWidth = 1;
     for(let i=0;i<18;i++){const gx=w*.49+i*w*.031, gy=h*.90+Math.sin(i*2)*3;ctx.beginPath();ctx.moveTo(gx,gy);ctx.quadraticCurveTo(gx-4,gy-8,gx-7,gy-12);ctx.stroke();}
-    drawSleepingCat(w*.77, h*.885, Math.min(w,h)*.00172);
+    drawSleepingCat(w*.785, h*.89, Math.min(w,h)*.00148);
 
     if (Math.random() < .22) petals.push({
       x: w*.73 + rand(-w*.29,w*.23), y: h*.19 + rand(-10,55),
