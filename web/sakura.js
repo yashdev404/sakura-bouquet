@@ -58,41 +58,43 @@
   }
 
   function drawTree() {
-    const trunkX = w * .55, baseY = h * .86, crownY = h * .43;
+    // The tree now owns the right side of the composition, leaving the moonlit left side open.
+    const trunkX = w * .76, baseY = h * .91, crownY = h * .36;
     ctx.save();
     ctx.lineCap = "round"; ctx.lineJoin = "round";
-    ctx.shadowBlur = 13; ctx.shadowColor = "rgba(226,151,190,.22)";
-    ctx.strokeStyle = "#73516a"; ctx.lineWidth = Math.max(12, w * .025);
-    ctx.beginPath(); ctx.moveTo(trunkX + 20, baseY); ctx.bezierCurveTo(trunkX - 24, h * .72, trunkX + 24, h * .57, trunkX - 5, crownY); ctx.stroke();
-    ctx.strokeStyle = "#c18ba9"; ctx.lineWidth = Math.max(3, w * .006);
-    ctx.beginPath(); ctx.moveTo(trunkX + 12, baseY); ctx.bezierCurveTo(trunkX - 13, h * .72, trunkX + 28, h * .56, trunkX + 2, crownY + 8); ctx.stroke();
-
+    ctx.shadowBlur = 18; ctx.shadowColor = "rgba(226,151,190,.24)";
+    ctx.strokeStyle = "#65485f"; ctx.lineWidth = Math.max(19, w * .043);
+    ctx.beginPath(); ctx.moveTo(trunkX + 12, baseY);
+    ctx.bezierCurveTo(trunkX - 42, h * .76, trunkX + 30, h * .59, trunkX - 10, crownY); ctx.stroke();
+    ctx.strokeStyle = "#bd8aa6"; ctx.lineWidth = Math.max(4, w * .008);
+    ctx.beginPath(); ctx.moveTo(trunkX + 4, baseY);
+    ctx.bezierCurveTo(trunkX - 25, h * .75, trunkX + 26, h * .58, trunkX - 2, crownY + 10); ctx.stroke();
     const branches = [
-      [trunkX, h*.66, w*.35, h*.40, w*.27, h*.34],
-      [trunkX-3, h*.59, w*.43, h*.48, w*.39, h*.36],
-      [trunkX+4, h*.62, w*.69, h*.48, w*.82, h*.37],
-      [trunkX, h*.53, w*.63, h*.36, w*.72, h*.30],
-      [trunkX-3, h*.48, w*.45, h*.34, w*.36, h*.29],
-      [trunkX+3, h*.71, w*.72, h*.60, w*.79, h*.51]
+      [trunkX-8,h*.68,w*.56,h*.48,w*.43,h*.31],
+      [trunkX-8,h*.59,w*.60,h*.40,w*.54,h*.24],
+      [trunkX-4,h*.55,w*.82,h*.43,w*.96,h*.30],
+      [trunkX-3,h*.48,w*.83,h*.31,w*.91,h*.20],
+      [trunkX-10,h*.43,w*.65,h*.29,w*.57,h*.17],
+      [trunkX+5,h*.73,w*.91,h*.61,w*.99,h*.49],
+      [trunkX-6,h*.39,w*.75,h*.23,w*.78,h*.12]
     ];
-    ctx.strokeStyle = "#936b83"; ctx.lineWidth = Math.max(5, w * .012);
-    branches.forEach((b, i) => {
-      ctx.beginPath(); ctx.moveTo(b[0], b[1]);
-      ctx.quadraticCurveTo((b[0]+b[2])/2 + Math.sin(time+i)*5, (b[1]+b[3])/2, b[4], b[5]);
-      ctx.stroke();
+    branches.forEach((b,i) => {
+      ctx.strokeStyle = i % 2 ? "#a77b96" : "#89647f";
+      ctx.lineWidth = Math.max(5, w * (.014 - i*.0007));
+      ctx.beginPath(); ctx.moveTo(b[0],b[1]);
+      ctx.quadraticCurveTo((b[0]+b[2])/2 + Math.sin(time+i)*7,(b[1]+b[3])/2,b[4],b[5]); ctx.stroke();
     });
     ctx.restore();
-
-    blossoms.forEach((b) => {
-      const sway = Math.sin(time * .7 + b.phase) * 2.5;
-      const dx = pointer.x - b.x, dy = pointer.y - b.y, dist = Math.hypot(dx, dy);
-      const push = dist < 100 && dist > 0 ? (1 - dist / 100) * 5 : 0;
-      flower(b.x + sway + (push ? -dx / dist * push : 0), b.y, b.r, b.rot + Math.sin(time + b.phase) * .035);
+    blossoms.forEach(b => {
+      const sway = Math.sin(time*.7+b.phase)*3;
+      const dx=pointer.x-b.x, dy=pointer.y-b.y, dist=Math.hypot(dx,dy);
+      const push=dist<105&&dist>0?(1-dist/105)*6:0;
+      flower(b.x+sway+(push?-dx/dist*push:0),b.y,b.r*1.08,b.rot+Math.sin(time+b.phase)*.035);
     });
   }
 
   function drawSleepingCat(x, y, s) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s * (1 + Math.sin(time * 1.15) * .018));
     ctx.shadowBlur = 18; ctx.shadowColor = "rgba(255,174,211,.34)";
     // Curled body and tucked tail
     ctx.fillStyle = "#c8a9ba"; ctx.strokeStyle = "#f0d8e5"; ctx.lineWidth = 2;
@@ -113,7 +115,7 @@
     // paws and tail tip
     ctx.strokeStyle = "#f0d8e5"; ctx.lineWidth = 5;
     ctx.beginPath(); ctx.moveTo(5,17); ctx.quadraticCurveTo(20,27,30,13); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-30,12); ctx.quadraticCurveTo(-52,18,-48,0); ctx.quadraticCurveTo(-46,-12,-35,-12); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(-30,12); ctx.quadraticCurveTo(-54,18 + Math.sin(time*.8)*4,-48,0 + Math.sin(time*.8)*3); ctx.quadraticCurveTo(-46,-12 + Math.sin(time*.8)*3,-35,-12); ctx.stroke();
     // tiny sleepy Zs
     ctx.shadowBlur = 0; ctx.fillStyle = "rgba(255,210,231,.8)";
     ctx.font = "italic 17px Georgia"; ctx.fillText("z", 48, -43); ctx.font = "italic 12px Georgia"; ctx.fillText("z", 60, -56);
@@ -141,13 +143,13 @@
     drawTree();
     // Ground shadow and a little grass beneath the tree
     ctx.save(); ctx.fillStyle = "rgba(5,4,12,.5)"; ctx.shadowBlur = 24; ctx.shadowColor = "#090711";
-    ctx.beginPath(); ctx.ellipse(w*.64,h*.875,w*.24, h*.018,0,0,TAU); ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.ellipse(w*.76,h*.91,w*.25, h*.02,0,0,TAU); ctx.fill(); ctx.restore();
     ctx.strokeStyle = "rgba(191,137,169,.28)"; ctx.lineWidth = 1;
-    for(let i=0;i<18;i++){const gx=w*.36+i*w*.032, gy=h*.865+Math.sin(i*2)*3;ctx.beginPath();ctx.moveTo(gx,gy);ctx.quadraticCurveTo(gx-4,gy-8,gx-7,gy-12);ctx.stroke();}
-    drawSleepingCat(w*.69, h*.842, Math.min(w,h)*.00145);
+    for(let i=0;i<18;i++){const gx=w*.49+i*w*.031, gy=h*.90+Math.sin(i*2)*3;ctx.beginPath();ctx.moveTo(gx,gy);ctx.quadraticCurveTo(gx-4,gy-8,gx-7,gy-12);ctx.stroke();}
+    drawSleepingCat(w*.77, h*.885, Math.min(w,h)*.00172);
 
     if (Math.random() < .22) petals.push({
-      x: w*.55 + rand(-w*.29,w*.29), y: h*.30 + rand(-8,35),
+      x: w*.73 + rand(-w*.27,w*.22), y: h*.22 + rand(-10,55),
       vx: rand(-.5,.5), vy: rand(.55,1.5), r: rand(2,4), a: rand(.55,.95),
       rot: rand(0,TAU), spin: rand(-.035,.035), life: 650
     });
