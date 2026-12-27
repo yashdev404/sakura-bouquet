@@ -2,9 +2,10 @@
   const canvas = document.getElementById("garden");
   const ctx = canvas.getContext("2d");
   const bloomButton = document.getElementById("bloom");
-  let w, h, dpr, time = 0, wind = 0;
+  let w, h, dpr, time = 0, wind = 0, catAwakeUntil = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pointer = { x: -1000, y: -1000 };
-  const blossoms = [], petals = [], stars = [];
+  const blossoms = [], petals = [], stars = [], fireflies = [];
   const rand = (a, b) => a + Math.random() * (b - a);
   const TAU = Math.PI * 2;
 
@@ -19,6 +20,8 @@
   function buildGarden() {
     blossoms.length = 0; stars.length = 0;
     for (let i = 0; i < 145; i++) stars.push({ x: Math.random() * w, y: Math.random() * h, r: rand(.4, 1.5), p: rand(0, TAU) });
+    fireflies.length = 0;
+    for (let i = 0; i < 17; i++) fireflies.push({ x: w * rand(.61,.91), y: h * rand(.72,.91), p: rand(0,TAU), drift: rand(5,20), r: rand(1.2,2.4) });
 
     // Overlapping organic cloud shapes create a full, asymmetrical sakura crown.
     const clusters = [
@@ -86,8 +89,12 @@
     ctx.beginPath(); ctx.moveTo(38,-31); ctx.lineTo(44,-37); ctx.lineTo(43,-27); ctx.closePath(); ctx.fill();
     // Closed eyes and nose
     ctx.strokeStyle = "#65475b"; ctx.lineWidth = 2.2; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(22,-16); ctx.quadraticCurveTo(26,-12,30,-16); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(37,-16); ctx.quadraticCurveTo(41,-12,45,-16); ctx.stroke();
+    if (time < catAwakeUntil) {
+      ctx.fillStyle = '#65475b'; ctx.beginPath(); ctx.ellipse(26,-16,2.2,4,0,0,TAU); ctx.ellipse(41,-16,2.2,4,0,0,TAU); ctx.fill();
+    } else {
+      ctx.beginPath(); ctx.moveTo(22,-16); ctx.quadraticCurveTo(26,-12,30,-16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(37,-16); ctx.quadraticCurveTo(41,-12,45,-16); ctx.stroke();
+    }
     ctx.fillStyle = "#9b607c"; ctx.beginPath(); ctx.arc(34,-9,2,0,TAU); ctx.fill();
     // paws and tail tip
     ctx.strokeStyle = "#f0d8e5"; ctx.lineWidth = 5;
@@ -95,12 +102,13 @@
     ctx.beginPath(); ctx.moveTo(-30,12); ctx.quadraticCurveTo(-54,18 + Math.sin(time*.8)*4,-48,0 + Math.sin(time*.8)*3); ctx.quadraticCurveTo(-46,-12 + Math.sin(time*.8)*3,-35,-12); ctx.stroke();
     // tiny sleepy Zs
     ctx.shadowBlur = 0; ctx.fillStyle = "rgba(255,210,231,.8)";
-    ctx.font = "italic 17px Georgia"; ctx.fillText("z", 48, -43); ctx.font = "italic 12px Georgia"; ctx.fillText("z", 60, -56);
+    if (time < catAwakeUntil) { ctx.font = "16px Georgia"; ctx.fillStyle = "#ffc5df"; ctx.fillText("♡", 51, -48); }
+    else { ctx.font = "italic 17px Georgia"; ctx.fillText("z", 48, -43); ctx.font = "italic 12px Georgia"; ctx.fillText("z", 60, -56); }
     ctx.restore();
   }
 
   function draw() {
-    time += .012; wind = Math.sin(time*.34)*.20 + Math.sin(time*.11)*.11 + Math.pow(Math.max(0,Math.sin(time*.19-1.2)),8)*.62; ctx.clearRect(0, 0, w, h);
+    time += reducedMotion ? .006 : .012; wind = reducedMotion ? 0 : Math.sin(time*.34)*.20 + Math.sin(time*.11)*.11 + Math.pow(Math.max(0,Math.sin(time*.19-1.2)),8)*.62; ctx.clearRect(0, 0, w, h);
     const bg = ctx.createRadialGradient(w*.5, h*.44, 10, w*.5, h*.44, Math.max(w,h)*.72);
     bg.addColorStop(0, "rgba(91,38,77,.23)"); bg.addColorStop(1, "rgba(4,5,14,.1)");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
@@ -123,9 +131,15 @@
     ctx.beginPath(); ctx.ellipse(w*.77,h*.92,w*.27, h*.022,0,0,TAU); ctx.fill(); ctx.restore();
     ctx.strokeStyle = "rgba(191,137,169,.28)"; ctx.lineWidth = 1;
     for(let i=0;i<18;i++){const gx=w*.49+i*w*.031, gy=h*.90+Math.sin(i*2)*3;ctx.beginPath();ctx.moveTo(gx,gy);ctx.quadraticCurveTo(gx-4,gy-8,gx-7,gy-12);ctx.stroke();}
+    fireflies.forEach(f => {
+      const fx=f.x+Math.sin(time*.65+f.p)*f.drift, fy=f.y+Math.cos(time*.48+f.p)*f.drift*.55;
+      const glow=.25+.65*(.5+.5*Math.sin(time*2.1+f.p));
+      ctx.save(); ctx.globalAlpha=glow; ctx.shadowBlur=15; ctx.shadowColor='#ffd78c'; ctx.fillStyle='#ffe8a8';
+      ctx.beginPath(); ctx.arc(fx,fy,f.r,0,TAU); ctx.fill(); ctx.restore();
+    });
     drawSleepingCat(w*.785, h*.89, Math.min(w,h)*.00148);
 
-    if (Math.random() < .105) petals.push({
+    if (Math.random() < (reducedMotion ? .035 : .105)) petals.push({
       x: w*.73 + rand(-w*.29,w*.23), y: h*.19 + rand(-10,55),
       vx: rand(-.25,.25), vy: rand(.42,1.05), r: rand(1.8,3.6), a: rand(.55,.95),
       rot: rand(0,TAU), spin: rand(-.035,.035), life: 650
@@ -144,7 +158,9 @@
     const r=canvas.getBoundingClientRect(); pointer.x=e.clientX-r.left; pointer.y=e.clientY-r.top;
   });
   canvas.addEventListener("pointerleave", () => { pointer.x=-1000; pointer.y=-1000; });
-  bloomButton.addEventListener("click", addBurst);
+  bloomButton.addEventListener('click', addBurst);
+  const catButton = document.getElementById('cat-toggle');
+  catButton.addEventListener('click', () => { catAwakeUntil = time + 2.8; });
   window.addEventListener("resize", resize);
   resize(); draw();
 })();
