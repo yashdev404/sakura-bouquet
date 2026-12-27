@@ -2,7 +2,7 @@
   const canvas = document.getElementById("garden");
   const ctx = canvas.getContext("2d");
   const bloomButton = document.getElementById("bloom");
-  let w, h, dpr, time = 0;
+  let w, h, dpr, time = 0, wind = 0;
   const pointer = { x: -1000, y: -1000 };
   const blossoms = [], petals = [], stars = [];
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -100,7 +100,7 @@
   }
 
   function draw() {
-    time += .012; ctx.clearRect(0, 0, w, h);
+    time += .012; wind = Math.sin(time*.34)*.20 + Math.sin(time*.11)*.11 + Math.pow(Math.max(0,Math.sin(time*.19-1.2)),8)*.62; ctx.clearRect(0, 0, w, h);
     const bg = ctx.createRadialGradient(w*.5, h*.44, 10, w*.5, h*.44, Math.max(w,h)*.72);
     bg.addColorStop(0, "rgba(91,38,77,.23)"); bg.addColorStop(1, "rgba(4,5,14,.1)");
     ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
@@ -127,11 +127,12 @@
 
     if (Math.random() < .105) petals.push({
       x: w*.73 + rand(-w*.29,w*.23), y: h*.19 + rand(-10,55),
-      vx: rand(-.38,.38), vy: rand(.42,1.15), r: rand(1.8,3.6), a: rand(.55,.95),
+      vx: rand(-.25,.25), vy: rand(.42,1.05), r: rand(1.8,3.6), a: rand(.55,.95),
       rot: rand(0,TAU), spin: rand(-.035,.035), life: 650
     });
     petals.forEach(p => {
-      p.x += p.vx + Math.sin(time*1.8+p.rot)*.42; p.y += p.vy;
+      p.x += p.vx + wind + Math.sin(time*1.8+p.rot)*.34; p.y += p.vy + Math.abs(wind)*.08;
+      if (pointer.x > 0 && pointer.x < w) { const dx=p.x-pointer.x, dy=p.y-pointer.y, d=Math.hypot(dx,dy); if(d<85 && d>0) p.x += dx/d*(1-d/85)*.8; }
       p.rot += p.spin; p.life--; p.a = Math.min(p.a,p.life/40);
       petal(p.x,p.y,p.r,p.rot,p.a);
     });
