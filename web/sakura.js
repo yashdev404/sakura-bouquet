@@ -66,59 +66,8 @@
   }
 
   function drawTree() {
-    const tx = w * .77, ground = h * .92;
-    ctx.save();
-    ctx.lineCap = "round"; ctx.lineJoin = "round";
-
-    // A broad, gently twisting trunk with tapered-looking roots.
-    ctx.shadowBlur = 20; ctx.shadowColor = "rgba(226,151,190,.2)";
-    ctx.strokeStyle = "#60475a"; ctx.lineWidth = Math.max(24, w * .048);
-    ctx.beginPath();
-    ctx.moveTo(tx + 7, ground);
-    ctx.bezierCurveTo(tx - 35, h*.78, tx + 30, h*.64, tx - 5, h*.49);
-    ctx.bezierCurveTo(tx - 28, h*.39, tx + 13, h*.28, tx + 3, h*.19);
-    ctx.stroke();
-
-    // Main limbs curve outward instead of radiating as straight spokes.
-    const limbs = [
-      [tx-4,h*.62, w*.65,h*.48, w*.48,h*.30, 12],
-      [tx-6,h*.52, w*.66,h*.36, w*.57,h*.20, 10],
-      [tx+1,h*.48, w*.85,h*.35, w*.98,h*.25, 11],
-      [tx+1,h*.39, w*.88,h*.25, w*.96,h*.13, 8],
-      [tx-3,h*.34, w*.69,h*.22, w*.61,h*.12, 8],
-      [tx+8,h*.70, w*.91,h*.58, w*.99,h*.46, 8],
-      [tx-7,h*.43, w*.79,h*.25, w*.82,h*.08, 7],
-      [tx-5,h*.58, w*.54,h*.43, w*.43,h*.39, 7]
-    ];
-    limbs.forEach((b,i) => {
-      ctx.strokeStyle = i%2 ? "#a47b91" : "#826078";
-      ctx.lineWidth = Math.max(4,b[6]*w/1200);
-      ctx.beginPath(); ctx.moveTo(b[0],b[1]);
-      ctx.bezierCurveTo((b[0]+b[2])*.5,(b[1]+b[3])*.5-18,(b[2]+b[4])*.5,(b[3]+b[5])*.5+12,b[4],b[5]);
-      ctx.stroke();
-    });
-    ctx.restore();
-
-    // Soft blossom masses sit behind individual flowers, giving the canopy depth.
-    const clouds = [
-      [.57,.28,.14,.13], [.68,.19,.16,.14], [.81,.20,.17,.14],
-      [.92,.29,.12,.14], [.67,.37,.16,.12], [.83,.38,.17,.13], [.97,.41,.09,.11]
-    ];
-    clouds.forEach((c,i) => {
-      const x=c[0]*w, y=c[1]*h, rx=c[2]*w, ry=c[3]*h;
-      const g=ctx.createRadialGradient(x,y,2,x,y,Math.max(rx,ry));
-      g.addColorStop(0, i%2 ? "rgba(255,153,203,.23)" : "rgba(255,184,218,.25)");
-      g.addColorStop(.72,"rgba(223,112,170,.14)");
-      g.addColorStop(1,"rgba(193,83,145,0)");
-      ctx.fillStyle=g; ctx.beginPath(); ctx.ellipse(x,y,rx,ry,0,0,TAU); ctx.fill();
-    });
-
-    blossoms.forEach(b => {
-      const sway=Math.sin(time*.55+b.phase)*3.2;
-      const dx=pointer.x-b.x,dy=pointer.y-b.y,dist=Math.hypot(dx,dy);
-      const push=dist<115&&dist>0?(1-dist/115)*5:0;
-      flower(b.x+sway+(push?-dx/dist*push:0),b.y,b.r*b.depth,b.rot+Math.sin(time+b.phase)*.035);
-    });
+    // The sakura canopy and sculpted branches are rendered by the layered SVG artwork.
+    // Canvas is reserved for atmosphere, interaction, falling petals, and the sleeping cat.
   }
 
   function drawSleepingCat(x, y, s) {
