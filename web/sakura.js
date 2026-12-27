@@ -74,7 +74,10 @@
   }
 
   function drawSleepingCat(x, y, s) {
-    ctx.save(); ctx.translate(x, y);\n    const stretch = time < catStretchUntil ? Math.sin((1 - (catStretchUntil - time) / .72) * Math.PI) : 0;\n    const breathe = reducedMotion ? 0 : Math.sin(time * 1.15) * .018;\n    ctx.scale(s * (1 + stretch * .12), s * (1 + breathe + stretch * .055));
+    ctx.save(); ctx.translate(x, y);
+    const stretch = time < catStretchUntil ? Math.sin((1 - (catStretchUntil - time) / .72) * Math.PI) : 0;
+    const breathe = reducedMotion ? 0 : Math.sin(time * 1.15) * .018;
+    ctx.scale(s * (1 + stretch * .12), s * (1 + breathe + stretch * .055));
     ctx.shadowBlur = 18; ctx.shadowColor = "rgba(255,174,211,.34)";
     // Curled body and tucked tail
     ctx.fillStyle = "#c8a9ba"; ctx.strokeStyle = "#f0d8e5"; ctx.lineWidth = 2;
