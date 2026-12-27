@@ -14,7 +14,7 @@
  </g>
 </defs>
 <!-- soft pink light behind the crown -->
-<g filter="url(#glow)" opacity=".48" fill="#e98bb9">
+<g filter="url(#glow)" opacity=".25" fill="#e98bb9">
  <ellipse cx="910" cy="300" rx="250" ry="180"/><ellipse cx="1160" cy="250" rx="300" ry="210"/>
  <ellipse cx="1410" cy="350" rx="230" ry="170"/>
 </g>
