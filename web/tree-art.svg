@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <radialGradient id="haze"><stop stop-color="#9b527f" stop-opacity=".30"/><stop offset="1" stop-color="#1b1022" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#493746"/><stop offset=".34" stop-color="#87647a"/><stop offset=".58" stop-color="#62465d"/><stop offset="1" stop-color="#302638"/></linearGradient>
+ <linearGradient id="branch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a47b94"/><stop offset="1" stop-color="#513b54"/></linearGradient>
+ <radialGradient id="bloom"><stop stop-color="#fff0f7"/><stop offset=".43" stop-color="#ffc3df"/><stop offset=".78" stop-color="#e987b9"/><stop offset="1" stop-color="#bd5f91" stop-opacity=".9"/></radialGradient>
+ <radialGradient id="cloud"><stop stop-color="#ffc5df" stop-opacity=".72"/><stop offset=".65" stop-color="#e98bb9" stop-opacity=".45"/><stop offset="1" stop-color="#d66d9f" stop-opacity="0"/></radialGradient>
+ <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="petalGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <g id="flower">
+  <g fill="url(#bloom)" stroke="#ffe8f3" stroke-opacity=".78" stroke-width="1.4">
+   <ellipse cy="-10" rx="7.5" ry="13" />
+   <ellipse cy="-10" rx="7.5" ry="13" transform="rotate(72)"/>
+   <ellipse cy="-10" rx="7.5" ry="13" transform="rotate(144)"/>
+   <ellipse cy="-10" rx="7.5" ry="13" transform="rotate(216)"/>
+   <ellipse cy="-10" rx="7.5" ry="13" transform="rotate(288)"/>
+  </g><circle r="3.2" fill="#ffe9b9"/>
+ </g>
+ <g id="sprig">
+  <path d="M0 0 Q-22 -22 -42 -42 M0 0 Q20 -25 42 -36 M0 0 Q-4 -34 5 -58" fill="none" stroke="#a87596" stroke-width="2" opacity=".65"/>
+  <use href="#flower" transform="translate(-42 -42) scale(.75)"/>
+  <use href="#flower" transform="translate(42 -36) scale(.82)"/>
+  <use href="#flower" transform="translate(5 -58) scale(.9)"/>
+  <use href="#flower" transform="translate(-18 -19) scale(.65)"/>
+ </g>
+</defs>
+<ellipse cx="1190" cy="430" rx="470" ry="370" fill="url(#haze)"/>
+<!-- distant blossom silhouettes -->
+<g opacity=".24" filter="url(#softGlow)" fill="#e88ab7">
+ <ellipse cx="1020" cy="240" rx="230" ry="150"/><ellipse cx="1300" cy="190" rx="250" ry="165"/><ellipse cx="1450" cy="350" rx="220" ry="150"/>
+</g>
+<!-- thick, sweeping limbs behind the canopy -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M1300 1040 C1240 850 1270 700 1255 560 C1240 425 1280 300 1350 170" stroke="#241d2b" stroke-width="112" opacity=".5"/>
+ <path d="M1300 1040 C1240 850 1270 700 1255 560 C1240 425 1280 300 1350 170" stroke="url(#bark)" stroke-width="88"/>
+ <path d="M1260 760 C1110 670 960 560 780 440 C680 370 590 330 500 315" stroke="#342638" stroke-width="66" opacity=".55"/>
+ <path d="M1260 760 C1110 670 960 560 780 440 C680 370 590 330 500 315" stroke="url(#branch)" stroke-width="48"/>
+ <path d="M1250 650 C1360 550 1450 455 1570 390" stroke="url(#branch)" stroke-width="52"/>
+ <path d="M1260 530 C1160 420 1080 330 1010 215 C980 165 950 130 915 95" stroke="url(#branch)" stroke-width="39"/>
+ <path d="M1290 470 C1390 380 1470 290 1570 210" stroke="url(#branch)" stroke-width="35"/>
+ <path d="M1240 580 C1110 520 1030 450 930 390 C850 340 790 285 730 205" stroke="url(#branch)" stroke-width="31"/>
+ <path d="M1270 720 C1390 680 1480 620 1600 560" stroke="url(#branch)" stroke-width="28"/>
+ <path d="M1270 390 C1210 300 1190 220 1200 110" stroke="url(#branch)" stroke-width="27"/>
+ <path d="M1240 850 C1150 920 1090 960 1010 1000 M1300 875 C1380 930 1450 965 1530 1000" stroke="url(#bark)" stroke-width="38"/>
+</g>
+<!-- canopy underpainting: overlapping soft masses -->
+<g filter="url(#softGlow)" opacity=".75">
+ <ellipse cx="790" cy="300" rx="240" ry="185" fill="url(#cloud)"/>
+ <ellipse cx="1020" cy="190" rx="245" ry="180" fill="url(#cloud)"/>
+ <ellipse cx="1280" cy="205" rx="270" ry="190" fill="url(#cloud)"/>
+ <ellipse cx="1480" cy="330" rx="230" ry="180" fill="url(#cloud)"/>
+ <ellipse cx="990" cy="420" rx="260" ry="160" fill="url(#cloud)"/>
+ <ellipse cx="1270" cy="425" rx="270" ry="170" fill="url(#cloud)"/>
+ <ellipse cx="1510" cy="510" rx="180" ry="130" fill="url(#cloud)"/>
+ <ellipse cx="1180" cy="90" rx="190" ry="120" fill="url(#cloud)"/>
+</g>
+<!-- blossom sprigs: layered and irregular rather than a dotted outline -->
+<g filter="url(#petalGlow)" opacity=".98">
+ <use href="#sprig" transform="translate(610 310) scale(1.5)"/>
+ <use href="#sprig" transform="translate(700 210) scale(1.65)"/>
+ <use href="#sprig" transform="translate(820 165) scale(1.5)"/>
+ <use href="#sprig" transform="translate(940 130) scale(1.6)"/>
+ <use href="#sprig" transform="translate(1070 110) scale(1.55)"/>
+ <use href="#sprig" transform="translate(1200 105) scale(1.6)"/>
+ <use href="#sprig" transform="translate(1350 150) scale(1.65)"/>
+ <use href="#sprig" transform="translate(1490 245) scale(1.55)"/>
+ <use href="#sprig" transform="translate(1550 375) scale(1.45)"/>
+ <use href="#sprig" transform="translate(1450 475) scale(1.5)"/>
+ <use href="#sprig" transform="translate(1320 475) scale(1.65)"/>
+ <use href="#sprig" transform="translate(1170 450) scale(1.55)"/>
+ <use href="#sprig" transform="translate(1020 405) scale(1.65)"/>
+ <use href="#sprig" transform="translate(870 365) scale(1.5)"/>
+ <use href="#sprig" transform="translate(740 405) scale(1.4)"/>
+ <use href="#sprig" transform="translate(950 275) scale(1.45)"/>
+ <use href="#sprig" transform="translate(1110 260) scale(1.55)"/>
+ <use href="#sprig" transform="translate(1280 290) scale(1.65)"/>
+ <use href="#sprig" transform="translate(1430 330) scale(1.5)"/>
+ <use href="#sprig" transform="translate(1100 540) scale(1.25)"/>
+ <use href="#sprig" transform="translate(1320 570) scale(1.35)"/>
+</g>
+<!-- a few foreground blossom clusters add depth -->
+<g filter="url(#petalGlow)">
+ <use href="#flower" transform="translate(780 270) scale(1.35)"/>
+ <use href="#flower" transform="translate(900 220) scale(1.2)"/>
+ <use href="#flower" transform="translate(1050 320) scale(1.35)"/>
+ <use href="#flower" transform="translate(1190 205) scale(1.25)"/>
+ <use href="#flower" transform="translate(1370 300) scale(1.4)"/>
+ <use href="#flower" transform="translate(1500 390) scale(1.3)"/>
+ <use href="#flower" transform="translate(1260 390) scale(1.3)"/>
+ <use href="#flower" transform="translate(970 470) scale(1.2)"/>
+</g>
+</svg>
