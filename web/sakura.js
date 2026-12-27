@@ -125,9 +125,9 @@
     for(let i=0;i<18;i++){const gx=w*.49+i*w*.031, gy=h*.90+Math.sin(i*2)*3;ctx.beginPath();ctx.moveTo(gx,gy);ctx.quadraticCurveTo(gx-4,gy-8,gx-7,gy-12);ctx.stroke();}
     drawSleepingCat(w*.785, h*.89, Math.min(w,h)*.00148);
 
-    if (Math.random() < .22) petals.push({
+    if (Math.random() < .105) petals.push({
       x: w*.73 + rand(-w*.29,w*.23), y: h*.19 + rand(-10,55),
-      vx: rand(-.5,.5), vy: rand(.55,1.5), r: rand(2,4), a: rand(.55,.95),
+      vx: rand(-.38,.38), vy: rand(.42,1.15), r: rand(1.8,3.6), a: rand(.55,.95),
       rot: rand(0,TAU), spin: rand(-.035,.035), life: 650
     });
     petals.forEach(p => {
