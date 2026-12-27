@@ -2,7 +2,7 @@
   const canvas = document.getElementById("garden");
   const ctx = canvas.getContext("2d");
   const bloomButton = document.getElementById("bloom");
-  let w, h, dpr, time = 0, wind = 0, catAwakeUntil = 0;
+  let w, h, dpr, time = 0, wind = 0, catAwakeUntil = 0, catStretchUntil = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pointer = { x: -1000, y: -1000 };
   const blossoms = [], petals = [], stars = [], fireflies = [];
@@ -74,7 +74,7 @@
   }
 
   function drawSleepingCat(x, y, s) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s * (1 + Math.sin(time * 1.15) * .018));
+    ctx.save(); ctx.translate(x, y);\n    const stretch = time < catStretchUntil ? Math.sin((1 - (catStretchUntil - time) / .72) * Math.PI) : 0;\n    const breathe = reducedMotion ? 0 : Math.sin(time * 1.15) * .018;\n    ctx.scale(s * (1 + stretch * .12), s * (1 + breathe + stretch * .055));
     ctx.shadowBlur = 18; ctx.shadowColor = "rgba(255,174,211,.34)";
     // Curled body and tucked tail
     ctx.fillStyle = "#c8a9ba"; ctx.strokeStyle = "#f0d8e5"; ctx.lineWidth = 2;
@@ -160,7 +160,7 @@
   canvas.addEventListener("pointerleave", () => { pointer.x=-1000; pointer.y=-1000; });
   bloomButton.addEventListener('click', addBurst);
   const catButton = document.getElementById('cat-toggle');
-  catButton.addEventListener('click', () => { catAwakeUntil = time + 2.8; });
+  catButton.addEventListener('click', () => { if (reducedMotion) { catAwakeUntil = time + 1.8; return; } catStretchUntil = time + .72; catAwakeUntil = time + 3.2; });
   window.addEventListener("resize", resize);
   resize(); draw();
 })();
