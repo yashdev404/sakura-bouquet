@@ -120,14 +120,6 @@
       ctx.globalAlpha = a; ctx.fillStyle = "#f8d9ed"; ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,TAU); ctx.fill();
     });
     ctx.globalAlpha = 1;
-    const mx=w*.22, my=h*.27, mr=Math.min(w,h)*.071;
-    ctx.save(); ctx.shadowBlur=48; ctx.shadowColor="rgba(255,195,220,.65)";
-    ctx.fillStyle="rgba(244,222,224,.86)"; ctx.beginPath(); ctx.arc(mx,my,mr,0,TAU); ctx.fill(); ctx.restore();
-    ctx.fillStyle="rgba(140,119,142,.16)";
-    [[.2,.2,.13],[.55,-.12,.1],[-.3,.42,.17]].forEach(([x,y,r]) => {
-      ctx.beginPath(); ctx.arc(mx+x*mr,my+y*mr,r*mr,0,TAU); ctx.fill();
-    });
-
     drawTree();
     // Ground shadow and a little grass beneath the tree
     ctx.save(); ctx.fillStyle = "rgba(5,4,12,.5)"; ctx.shadowBlur = 24; ctx.shadowColor = "#090711";
@@ -140,7 +132,7 @@
       ctx.save(); ctx.globalAlpha=glow; ctx.shadowBlur=15; ctx.shadowColor='#ffd78c'; ctx.fillStyle='#ffe8a8';
       ctx.beginPath(); ctx.arc(fx,fy,f.r,0,TAU); ctx.fill(); ctx.restore();
     });
-    drawSleepingCat(w*.785, h*.89, Math.min(w,h)*.00148);
+    // Cat is rendered once as an SVG layer in index.html.
 
     if (Math.random() < (reducedMotion ? .035 : .105)) petals.push({
       x: w*.73 + rand(-w*.29,w*.23), y: h*.19 + rand(-10,55),
