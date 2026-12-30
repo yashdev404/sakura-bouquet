@@ -155,7 +155,7 @@
   canvas.addEventListener("pointerleave", () => { pointer.x=-1000; pointer.y=-1000; });
   bloomButton.addEventListener('click', addBurst);
   const catButton = document.getElementById('cat-toggle');
-  catButton.addEventListener('click', () => { if (reducedMotion) { catAwakeUntil = time + 1.8; return; } catStretchUntil = time + .72; catAwakeUntil = time + 3.2; });
+  let catRoaming = false;\n  catButton.addEventListener('click', () => {\n    const cat = document.querySelector('.garden-cat');\n    catRoaming = !catRoaming;\n    cat.classList.toggle('cat-roam', catRoaming);\n    cat.classList.add('cat-awake');\n    catButton.setAttribute('aria-label', catRoaming ? 'Call the cat back to its sleeping spot' : 'Wake the sleeping cat and let it wander');\n    window.clearTimeout(catButton._sleepTimer);\n    catButton._sleepTimer = window.setTimeout(() => cat.classList.remove('cat-awake'), 2400);\n  });
   window.addEventListener("resize", resize);
   resize(); draw();
 })();
