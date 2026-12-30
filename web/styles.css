@@ -5,3 +5,9 @@ canvas{position:absolute;inset:0;width:100%;height:100%;z-index:1}.grain{positio
 @keyframes canopy-sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(.28deg)}}
 @media(prefers-reduced-motion:reduce){.tree-art,.garden-cat{animation:none;transition:none}}
 @media(max-width:600px){.moon{z-index:2;left:10%;top:19%;width:clamp(76px,20vw,110px)}.garden-cat{right:4%;bottom:7%;width:clamp(78px,22vw,110px)}.garden-cat.cat-roam{transform:translate(-65px,-12px)}.cat-hit{right:3%;bottom:5%;width:24%;height:20%}.tree-art{width:104vw;height:76%;right:-15%;bottom:2%}.topline{top:20px}.copy{top:44%;left:7%;width:72%;text-align:left}.copy h1{font-size:clamp(36px,10vw,54px)}.copy h1{font-size:clamp(38px,11vw,58px)}.subtitle{max-width:250px;line-height:1.6}.controls{bottom:22px;align-items:flex-start;flex-direction:column}.source{bottom:31px;left:auto;right:5vw;transform:none}.hint{font-size:9px}}
+
+.cat-heart{position:absolute;z-index:6;right:10.5%;bottom:17%;font:36px Georgia,serif;color:#ffb6d7;text-shadow:0 0 14px #ff8fc8,0 0 28px #ff8fc888;opacity:0;transform:translateY(8px) scale(.55);pointer-events:none}
+.cat-heart.pop{animation:heart-pop 1.15s ease-out forwards}
+@keyframes heart-pop{0%{opacity:0;transform:translateY(8px) scale(.45)}22%{opacity:1;transform:translateY(-8px) scale(1.2)}65%{opacity:1;transform:translateY(-34px) scale(1)}100%{opacity:0;transform:translateY(-52px) scale(.85)}}
+@media(max-width:600px){.cat-heart{right:17%;bottom:19%;font-size:30px}}
+@media(prefers-reduced-motion:reduce){.cat-heart.pop{animation:none;opacity:1}}
