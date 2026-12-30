@@ -1,7 +1,6 @@
 (() => {
   const canvas = document.getElementById("garden");
   const ctx = canvas.getContext("2d");
-  const bloomButton = document.getElementById("bloom");
   let w, h, dpr, time = 0, wind = 0, catAwakeUntil = 0, catStretchUntil = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pointer = { x: -1000, y: -1000 };
@@ -58,14 +57,6 @@
     ctx.beginPath(); ctx.ellipse(0, 0, scale * 1.9, scale, 0, 0, TAU);
     ctx.fillStyle = "#f7a1c9"; ctx.fill(); ctx.strokeStyle = "#ffe4f0"; ctx.lineWidth = .6; ctx.stroke();
     ctx.restore();
-  }
-
-  function addBurst() {
-    for (let i = 0; i < 90; i++) petals.push({
-      x: w * .55 + rand(-100, 100), y: h * .43 + rand(-55, 45),
-      vx: rand(-3.2, 3.2), vy: rand(-3.8, -.3), r: rand(2, 5),
-      a: 1, rot: rand(0, TAU), spin: rand(-.1, .1), life: rand(100, 210)
-    });
   }
 
   function drawTree() {
@@ -153,7 +144,6 @@
     const r=canvas.getBoundingClientRect(); pointer.x=e.clientX-r.left; pointer.y=e.clientY-r.top;
   });
   canvas.addEventListener("pointerleave", () => { pointer.x=-1000; pointer.y=-1000; });
-  bloomButton.addEventListener('click', addBurst);
   const catButton = document.getElementById('cat-toggle');
   const catHeart = document.getElementById('cat-heart');
   let heartTimer;
