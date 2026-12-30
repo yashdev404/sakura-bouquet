@@ -32,8 +32,6 @@
  <path d="M1210 570 C1320 520 1400 470 1485 420 C1525 397 1555 385 1590 375" stroke="url(#bark)" stroke-width="23"/>
  <path d="M1215 690 C1090 655 1010 610 925 565 C875 538 830 520 780 515" stroke="url(#bark)" stroke-width="18"/>
  <path d="M1245 350 C1320 290 1375 235 1410 175" stroke="url(#bark)" stroke-width="18"/>
- <path d="M1210 760 C1160 805 1110 850 1060 900" stroke="url(#bark)" stroke-width="24"/>
- <path d="M1230 790 C1290 835 1345 875 1410 905" stroke="url(#bark)" stroke-width="22"/>
 </g>
 <!-- delicate branch highlights -->
 <g fill="none" stroke="#d3a5be" stroke-linecap="round" opacity=".28">
