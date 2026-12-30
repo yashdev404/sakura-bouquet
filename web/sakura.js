@@ -155,15 +155,40 @@
   canvas.addEventListener("pointerleave", () => { pointer.x=-1000; pointer.y=-1000; });
   bloomButton.addEventListener('click', addBurst);
   const catButton = document.getElementById('cat-toggle');
-  let catRoaming = false;
+  const catHeart = document.getElementById('cat-heart');
+  let heartTimer;
+  let audioContext;
   catButton.addEventListener('click', () => {
     const cat = document.querySelector('.garden-cat');
-    catRoaming = !catRoaming;
-    cat.classList.toggle('cat-roam', catRoaming);
     cat.classList.add('cat-awake');
-    catButton.setAttribute('aria-label', catRoaming ? 'Call the cat back to its sleeping spot' : 'Wake the sleeping cat and let it wander');
-    window.clearTimeout(catButton._sleepTimer);
-    catButton._sleepTimer = window.setTimeout(() => cat.classList.remove('cat-awake'), 2400);
+    catHeart.classList.remove('pop');
+    void catHeart.offsetWidth;
+    catHeart.classList.add('pop');
+    window.clearTimeout(heartTimer);
+    heartTimer = window.setTimeout(() => {
+      cat.classList.remove('cat-awake');
+      catHeart.classList.remove('pop');
+    }, 1450);
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx) {
+        audioContext = audioContext || new AudioCtx();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const now = audioContext.currentTime;
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        const wobble = audioContext.createOscillator();
+        const wobbleGain = audioContext.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(112, now);
+        wobble.type = 'sine'; wobble.frequency.value = 24; wobbleGain.gain.value = 7;
+        wobble.connect(wobbleGain); wobbleGain.connect(osc.frequency);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.035, now + .08);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + .62);
+        osc.connect(gain); gain.connect(audioContext.destination);
+        osc.start(now); wobble.start(now); osc.stop(now + .65); wobble.stop(now + .65);
+      }
+    } catch (_) { /* heart still works if audio is unavailable */ }
   });
   window.addEventListener("resize", resize);
   resize(); draw();
